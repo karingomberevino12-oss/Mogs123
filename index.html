@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namibia Farm Link — Farmers Meet Buyers</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--sand:#f4ead8;--clay:#b8552f;--night:#2b1d14;--gold:#d9a441;--paper:#fdfaf3}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Work Sans',sans-serif;background:var(--paper);color:var(--night)}
+  h1,h2,h3{font-family:'Fraunces',serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem}
+  .logo span{color:var(--clay)}
+  nav a{color:var(--night);text-decoration:none;margin-left:24px;font-weight:500;font-size:.95rem}
+  .hero{background:linear-gradient(180deg,var(--sand) 0%,var(--paper) 100%);padding:80px 0 60px;text-align:center}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.15;max-width:700px;margin:0 auto 18px}
+  .hero h1 em{color:var(--clay)}
+  .hero p{max-width:520px;margin:0 auto 28px;color:#5c4a3a;font-size:1.05rem}
+  .btn{background:var(--clay);color:#fff;border:none;padding:13px 30px;border-radius:40px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn:hover{background:var(--night)}
+  section{padding:70px 0}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h2{font-size:2rem}
+  .sec-head p{color:#7a6653;margin-top:8px}
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+  .filters button{border:1.5px solid #e2d4bf;background:none;padding:8px 20px;border-radius:30px;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--night)}
+  .filters button.on{background:var(--night);color:#fff;border-color:var(--night)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .card{border:1px solid #e8dcc9;border-radius:14px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(43,29,20,.12)}
+  .card .thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .card .body{padding:18px}
+  .card h3{font-size:1.15rem}
+  .card .meta{color:var(--clay);font-weight:600;font-size:.85rem;margin:6px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+  .card .loc{color:#7a6653;font-size:.9rem;margin-bottom:12px}
+  .card .price{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #e2d4bf;padding-top:12px;font-weight:600}
+  .card .price small{font-weight:400;color:#7a6653}
+  .about{background:var(--sand);text-align:center}
+  .about h2{font-size:2rem;margin-bottom:16px}
+  .about p{max-width:600px;margin:0 auto;color:#5c4a3a}
+  form{max-width:480px;margin:0 auto;display:grid;gap:14px}
+  input,textarea,select{padding:13px 15px;border:1.5px solid #e2d4bf;border-radius:10px;font-family:inherit;font-size:.95rem;background:#fff}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--night);color:#fff;padding:13px 26px;border-radius:40px;font-size:.92rem;transition:transform .35s}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  footer{background:var(--night);color:#cbb9a5;text-align:center;padding:34px;font-size:.9rem}
+  footer b{color:#fff;font-family:'Fraunces',serif}
+  @media(max-width:600px){nav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">Namibia <span>Farm Link</span></div>
+    <nav>
+      <a href="#market">Market</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>From Namibian soil <em>straight to your market</em></h1>
+    <p>A direct marketplace connecting hardworking farmers across Namibia's 14 regions with local and international buyers — no middlemen, better prices.</p>
+    <a class="btn" href="#market">Browse Produce</a>
+  </div>
+</div>
+
+<section id="market" class="wrap">
+  <div class="sec-head">
+    <h2>Fresh from our regions</h2>
+    <p>Listings updated daily by verified farmers</p>
+  </div>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="grain">Grains</button>
+    <button data-f="fruit">Fruit</button>
+    <button data-f="livestock">Livestock</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>Why Farm Link?</h2>
+    <p>Namibian farmers lose up to 40% of produce value to brokers. Farm Link lets mahangu growers in Oshana, grape farmers in Aussenkehr, and cattle herders in Omaheke list directly — buyers deal with the source, farmers keep their margin.</p>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="sec-head">
+    <h2>Get in touch</h2>
+    <p>Buying in bulk or want to list your harvest?</p>
+  </div>
+  <form id="form">
+    <input required placeholder="Full name">
+    <input type="email" required placeholder="Email address">
+    <select required><option value="">I am a…</option><option>Farmer</option><option>Buyer</option></select>
+    <textarea rows="4" placeholder="Your message"></textarea>
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <b>Namibia Farm Link</b> · Windhoek, Namibia · Connecting fields to markets since 2021
+</footer>
+
+<div class="toast" id="toast">Thanks! We'll get back to you within 24 hours.</div>
+
+<script>
+const items=[
+ {n:"Pearl Millet (Mahangu)",c:"grain",t:"🌾",p:"N$ 28/kg",q:"2.4 tonnes",l:"Oshana Region",f:"e9d8a6"},
+ {n:"Table Grapes",c:"fruit",t:"🍇",p:"N$ 45/kg",q:"800 crates",l:"Aussenkehr, //Karas",f:"f3d1c4"},
+ {n:"Namaqua Beef Cattle",c:"livestock",t:"🐄",p:"N$ 32,000/head",q:"15 head",l:"Omaheke Region",f:"e8d5c4"},
+ {n:"Dates",c:"fruit",t:"🌴",p:"N$ 65/kg",q:"300 kg",l:"Hardap Region",f:"f5e0b8"},
+ {n:"Sorghum",c:"grain",t:"🌿",p:"N$ 25/kg",q:"1.8 tonnes",l:"Kavango East",f:"dde8c9"},
+ {n:"Dorper Sheep",c:"livestock",t:"🐑",p:"N$ 1,850/head",q:"40 head",l:"Erongo Region",f:"f0e3d1"},
+];
+const grid=document.getElementById('grid');
+function show(f){
+  grid.innerHTML=items.filter(i=>f==='all'||i.c===f).map(i=>`
+   <div class="card"><div class="thumb" style="background:#${i.f}">${i.t}</div>
+   <div class="body"><h3>${i.n}</h3><div class="meta">${i.l}</div>
+   <div class="loc">Quantity: ${i.q}</div>
+   <div class="price">${i.p}<small>Verified farmer ✓</small></div></div></div>`).join('');
+}
+show('all');
+document.getElementById('filters').addEventListener('click',e=>{
+  if(!e.target.dataset.f)return;
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('on',b===e.target));
+  show(e.target.dataset.f);
+});
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();e.target.reset();
+  const t=document.getElementById('toast');t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+});
+</script>
+</body>
+</html>
